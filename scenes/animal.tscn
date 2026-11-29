@@ -5,6 +5,7 @@
 [ext_resource type="AudioStream" uid="uid://b1ptqw6ys4uo0" path="res://assets/audio/stretch2.ogg" id="2_3v7ex"]
 [ext_resource type="AudioStream" uid="uid://bu0gqt0loi26r" path="res://assets/audio/catapult.ogg" id="4_d7epe"]
 [ext_resource type="AudioStream" uid="uid://jeygtroya4te" path="res://assets/audio/kick_wood.ogg" id="4_ieass"]
+[ext_resource type="Texture2D" uid="uid://on2t53vfkgtn" path="res://assets/items/arrow.png" id="6_ieass"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8dtbx"]
 radius = 20.0
@@ -42,3 +43,11 @@ offset_bottom = 42.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "label"
+
+[node name="Arrow" type="Sprite2D" parent="." unique_id=2065958000]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_ieass")
+offset = Vector2(150, 0)
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]
