@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://1ca5qkmtfoqr" path="res://assets/scene/colored_castle.png" id="1_osu2p"]
 [ext_resource type="Texture2D" uid="uid://5lq6gc55vii6" path="res://assets/scene/waterTop_high.png" id="2_bkdr1"]
+[ext_resource type="PackedScene" uid="uid://it4atxxcnj05" path="res://scenes/animal.tscn" id="3_bkdr1"]
 
 [node name="LevelBase" type="Node" unique_id=780593683]
 
@@ -18,3 +19,7 @@ repeat_times = 8
 [node name="Sprite2D2" type="Sprite2D" parent="Parallax2D" unique_id=1525524066]
 position = Vector2(509.3194, 513.7871)
 texture = ExtResource("2_bkdr1")
+
+[node name="animal" parent="." unique_id=1778327567 instance=ExtResource("3_bkdr1")]
+position = Vector2(232, 92)
+freeze = true
