@@ -69,10 +69,12 @@ scale = Vector2(3.277, 3.277)
 shape = SubResource("CircleShape2D_3owqy")
 
 [node name="bird4" type="RigidBody2D" parent="." unique_id=507077169]
-position = Vector2(359, 255)
+position = Vector2(470, 183)
+input_pickable = true
 physics_material_override = SubResource("PhysicsMaterial_km83q")
 contact_monitor = true
 max_contacts_reported = 2
+constant_force = Vector2(-100, 0)
 script = ExtResource("2_f8p3d")
 
 [node name="Sprite2D" type="Sprite2D" parent="bird4" unique_id=1591591839]
@@ -97,3 +99,5 @@ texture = ExtResource("1_yh6h7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="bird2" unique_id=1016778164]
 scale = Vector2(3.277, 3.277)
 shape = SubResource("CircleShape2D_3owqy")
+
+[connection signal="input_event" from="bird4" to="bird4" method="_on_input_event"]
