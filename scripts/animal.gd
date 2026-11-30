@@ -148,4 +148,5 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func die() -> void:
+	SignalHub.emit_animal_died()
 	queue_free()
