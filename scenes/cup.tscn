@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://cg02prdrtmj8l"]
+
+[ext_resource type="Texture2D" uid="uid://b78tkb75d3o0b" path="res://assets/env/elementWood004.png" id="1_7q2t1"]
+[ext_resource type="Script" uid="uid://cny1kooh10a02" path="res://scripts/cup.gd" id="1_kkhl5"]
+[ext_resource type="Texture2D" uid="uid://cp2w7scdue2xw" path="res://assets/env/elementWood015.png" id="2_ssn6n"]
+[ext_resource type="AudioStream" uid="uid://jeygtroya4te" path="res://assets/audio/kick_wood.ogg" id="4_yaijh"]
+[ext_resource type="AudioStream" uid="uid://me1buhoyjeyx" path="res://assets/audio/vanish.wav" id="5_yaijh"]
+
+[sub_resource type="Animation" id="Animation_hqvn3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("visuals:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.5, 0.5)]
+}
+
+[sub_resource type="Animation" id="Animation_kru4q"]
+resource_name = "vanish"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("visuals:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.065311015, 0.40000004),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0.5, 0.5), Vector2(0.6, 0.6), Vector2(0, 0)]
+}
+tracks/1/type = "audio"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("VanishSound")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": [{
+"end_offset": 0.0,
+"start_offset": 0.0,
+"stream": ExtResource("5_yaijh")
+}],
+"times": PackedFloat32Array(0)
+}
+tracks/1/use_blend = true
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v8m4r"]
+_data = {
+&"RESET": SubResource("Animation_hqvn3"),
+&"vanish": SubResource("Animation_kru4q")
+}
+
+[node name="cup" type="StaticBody2D" unique_id=343778575]
+script = ExtResource("1_kkhl5")
+
+[node name="visuals" type="Node2D" parent="." unique_id=654020198]
+scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="visuals" unique_id=1236286793]
+texture = ExtResource("1_7q2t1")
+offset = Vector2(-70, 0)
+
+[node name="Sprite2D3" type="Sprite2D" parent="visuals" unique_id=483012719]
+texture = ExtResource("1_7q2t1")
+offset = Vector2(70, 0)
+flip_h = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="visuals" unique_id=714848139]
+texture = ExtResource("2_ssn6n")
+offset = Vector2(0, 70)
+region_rect = Rect2(0, 0, 210.83, 66.5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2079319819]
+position = Vector2(0.3197442, 24.604317)
+polygon = PackedVector2Array(52.680256, -42.604317, 52.680256, 28.395683, -52.319744, 28.395683, -52.319744, -42.604317, -17.319744, -6.6043167, 16.680256, -6.6043167)
+
+[node name="KickSound" type="AudioStreamPlayer" parent="." unique_id=1825476771]
+stream = ExtResource("4_yaijh")
+
+[node name="VanishAnim" type="AnimationPlayer" parent="." unique_id=1837622592]
+libraries/ = SubResource("AnimationLibrary_v8m4r")
+
+[node name="VanishSound" type="AudioStreamPlayer2D" parent="." unique_id=532219719]
+
+[connection signal="animation_finished" from="VanishAnim" to="." method="_on_vanish_anim_animation_finished"]

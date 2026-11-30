@@ -23,6 +23,7 @@ New position = _start + _dragged_vector. You move the bird by how far the mouse 
 @onready var arrow: Sprite2D = $Arrow
 @onready var stretch_sound: AudioStreamPlayer = $StretchSound
 @onready var launch_sound: AudioStreamPlayer = $LaunchSound
+@onready var kick_sound: AudioStreamPlayer = $KickSound
 var _start: Vector2 = Vector2.ZERO
 var _drag_start: Vector2 = Vector2.ZERO
 var _dragged_vector: Vector2 = Vector2.ZERO
@@ -150,3 +151,18 @@ func _unhandled_input(event: InputEvent) -> void:
 func die() -> void:
 	SignalHub.emit_animal_died()
 	queue_free()
+
+
+func _on_sleeping_state_changed() -> void:
+	if sleeping:
+		for body in get_colliding_bodies(): #Returns a list of the bodies colliding with this one. Requires contact_monitor to be set to true and max_contacts_reported to be set high enough to detect all the collisions.
+			if body is Cup: 
+				die()
+				SignalHub.emit_cup_died()
+				print(body)
+
+# if body hit a static body, play sound
+func _on_body_entered(_body: Node) -> void:
+	if !kick_sound.playing: # no need body is Cup class_name Cup since Cup is a StaticBody and physic object always react to StaticBody
+		kick_sound.pitch_scale = randf_range(1.0, 1.3)
+		kick_sound.play()

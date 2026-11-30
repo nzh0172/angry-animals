@@ -7,11 +7,15 @@
 [ext_resource type="AudioStream" uid="uid://jeygtroya4te" path="res://assets/audio/kick_wood.ogg" id="4_ieass"]
 [ext_resource type="Texture2D" uid="uid://on2t53vfkgtn" path="res://assets/items/arrow.png" id="6_ieass"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_krm4r"]
+bounce = 0.18
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_8dtbx"]
 radius = 20.0
 
 [node name="animal" type="RigidBody2D" unique_id=1778327567]
 input_pickable = true
+physics_material_override = SubResource("PhysicsMaterial_krm4r")
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_3c5tq")
@@ -51,4 +55,6 @@ scale = Vector2(0.3, 0.3)
 texture = ExtResource("6_ieass")
 offset = Vector2(150, 0)
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]
+[connection signal="sleeping_state_changed" from="." to="." method="_on_sleeping_state_changed"]

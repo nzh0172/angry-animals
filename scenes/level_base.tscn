@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://5lq6gc55vii6" path="res://assets/scene/waterTop_high.png" id="2_bkdr1"]
 [ext_resource type="PackedScene" uid="uid://it4atxxcnj05" path="res://scenes/animal.tscn" id="3_bkdr1"]
 [ext_resource type="PackedScene" uid="uid://d0ejfv5uysb0i" path="res://scenes/water.tscn" id="4_58o6h"]
+[ext_resource type="PackedScene" uid="uid://cg02prdrtmj8l" path="res://scenes/cup.tscn" id="6_krm4r"]
 
 [node name="LevelBase" type="Node" unique_id=780593683]
 script = ExtResource("1_58o6h")
@@ -32,3 +33,9 @@ texture = ExtResource("2_bkdr1")
 [node name="water" parent="." unique_id=1087670239 instance=ExtResource("4_58o6h")]
 z_index = 1
 position = Vector2(577, 595)
+
+[node name="Area2D" parent="." unique_id=2096540383 instance=ExtResource("6_krm4r")]
+position = Vector2(441, 324)
+
+[node name="Area2D2" parent="." unique_id=343778575 instance=ExtResource("6_krm4r")]
+position = Vector2(295, 457)
