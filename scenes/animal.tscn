@@ -28,6 +28,7 @@ stream = ExtResource("2_3v7ex")
 
 [node name="LaunchSound" type="AudioStreamPlayer" parent="." unique_id=1063166366]
 stream = ExtResource("4_d7epe")
+volume_db = -10.463
 
 [node name="KickSound" type="AudioStreamPlayer" parent="." unique_id=396880839]
 stream = ExtResource("4_ieass")

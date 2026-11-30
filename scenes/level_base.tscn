@@ -21,5 +21,5 @@ position = Vector2(509.3194, 513.7871)
 texture = ExtResource("2_bkdr1")
 
 [node name="animal" parent="." unique_id=1778327567 instance=ExtResource("3_bkdr1")]
-position = Vector2(232, 92)
+position = Vector2(188, 384)
 freeze = true
