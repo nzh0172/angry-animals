@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://d0ejfv5uysb0i"]
+
+[ext_resource type="Script" uid="uid://cw2vijgdve2h2" path="res://scripts/water.gd" id="1_s3811"]
+[ext_resource type="Texture2D" uid="uid://5lq6gc55vii6" path="res://assets/scene/waterTop_high.png" id="2_p1n2c"]
+[ext_resource type="AudioStream" uid="uid://dk7p88fdwt5v2" path="res://assets/audio/splash.ogg" id="3_p1n2c"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_3owqy"]
+
+[node name="water" type="Area2D" unique_id=1087670239]
+script = ExtResource("1_s3811")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1298773920]
+texture_repeat = 2
+texture = ExtResource("2_p1n2c")
+region_enabled = true
+region_rect = Rect2(0, 0, 1280, 128)
+region_filter_clip_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=417069569]
+position = Vector2(0, 64)
+shape = SubResource("WorldBoundaryShape2D_3owqy")
+
+[node name="SplashSound" type="AudioStreamPlayer" parent="." unique_id=894769943]
+stream = ExtResource("3_p1n2c")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://1ca5qkmtfoqr" path="res://assets/scene/colored_castle.png" id="1_osu2p"]
 [ext_resource type="Texture2D" uid="uid://5lq6gc55vii6" path="res://assets/scene/waterTop_high.png" id="2_bkdr1"]
 [ext_resource type="PackedScene" uid="uid://it4atxxcnj05" path="res://scenes/animal.tscn" id="3_bkdr1"]
+[ext_resource type="PackedScene" uid="uid://d0ejfv5uysb0i" path="res://scenes/water.tscn" id="4_58o6h"]
 
 [node name="LevelBase" type="Node" unique_id=780593683]
 
@@ -12,14 +13,19 @@ scale = Vector2(1.1347657, 1.1347657)
 texture = ExtResource("1_osu2p")
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=458788346]
+visible = false
 scale = Vector2(1.1191406, 1.1191406)
 repeat_size = Vector2(128, 0)
 repeat_times = 8
 
 [node name="Sprite2D2" type="Sprite2D" parent="Parallax2D" unique_id=1525524066]
+visible = false
 position = Vector2(509.3194, 513.7871)
 texture = ExtResource("2_bkdr1")
 
 [node name="animal" parent="." unique_id=1778327567 instance=ExtResource("3_bkdr1")]
 position = Vector2(188, 384)
 freeze = true
+
+[node name="water" parent="." unique_id=1087670239 instance=ExtResource("4_58o6h")]
+position = Vector2(577, 595)
