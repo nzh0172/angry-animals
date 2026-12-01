@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://balkj16fpe23n"]
 
 [ext_resource type="LabelSettings" uid="uid://clg4nh3v16cb3" path="res://resources/label-gemunu-white-40.tres" id="1_rns2u"]
+[ext_resource type="Script" uid="uid://dwxdfu5befa6n" path="res://scripts/game_ui.gd" id="1_u2dgd"]
 [ext_resource type="LabelSettings" uid="uid://dkysjdsm8qyqi" path="res://resources/label-gemunu-white-20.tres" id="2_u001w"]
 [ext_resource type="LabelSettings" uid="uid://bg7x2ptd6d4a0" path="res://resources/label-gemunu-white-88.tres" id="3_u001w"]
 
@@ -11,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_u2dgd")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=832366753]
 layout_mode = 1
@@ -22,14 +24,45 @@ theme_override_constants/margin_top = 20
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1781436604]
 layout_mode = 2
 
-[node name="Level" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1569469251]
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=904175402]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-text = "Level 000"
+offset_transform_enabled = true
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=1569469251]
+layout_mode = 2
+text = "Level"
 label_settings = ExtResource("1_rns2u")
 
-[node name="Attempt" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1792369932]
+[node name="Level" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer2" unique_id=313899803]
 layout_mode = 2
-text = "Attempt 000"
+size_flags_horizontal = 10
+text = "00"
+label_settings = ExtResource("1_rns2u")
+horizontal_alignment = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=574807169]
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1081582405]
+layout_mode = 2
+text = "Attempt"
+label_settings = ExtResource("2_u001w")
+
+[node name="Attempt" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer" unique_id=1792369932]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "000"
+label_settings = ExtResource("2_u001w")
+
+[node name="Label2" type="Label" parent="." unique_id=112747408]
+layout_mode = 0
+offset_left = 20.0
+offset_top = -33.0
+offset_right = 82.0
+offset_bottom = -11.0
+text = "Adjust labels inside HBoxContainer > Set Horizontal Alignment Expand:On (top bar) and increase Custom Minimum Size "
 label_settings = ExtResource("2_u001w")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1148129375]

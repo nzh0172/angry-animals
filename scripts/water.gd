@@ -6,6 +6,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body is Animal:
 		splash_sound.play()
 		body.die()
+		SignalHub.attempt_made.emit()
 
 '''
 Make repeating tile sprite
