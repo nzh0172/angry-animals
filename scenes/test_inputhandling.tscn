@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c82n6e6lqjwxy"]
+
+[ext_resource type="Script" uid="uid://dr4vjlo4x6nnc" path="res://scripts/test_animal.gd" id="1_ry62u"]
+[ext_resource type="Texture2D" uid="uid://dxcvbmscy0c67" path="res://assets/player/parrot.png" id="2_yw3m6"]
+[ext_resource type="Script" uid="uid://bvk1pqf3cuquw" path="res://scripts/test_red.gd" id="3_ljfvq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3owqy"]
+radius = 39.012817
+
+[node name="test_inputhandling" type="Node" unique_id=1047239450]
+
+[node name="animal" type="Area2D" parent="." unique_id=79002323]
+position = Vector2(210, 404)
+script = ExtResource("1_ry62u")
+
+[node name="Sprite2D" type="Sprite2D" parent="animal" unique_id=1139965756]
+position = Vector2(0, -1)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_yw3m6")
+region_rect = Rect2(0, 0, 300, 29.655)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="animal" unique_id=1627640830]
+shape = SubResource("CircleShape2D_3owqy")
+
+[node name="red" type="ColorRect" parent="." unique_id=1951607988]
+offset_left = 257.0
+offset_top = 204.0
+offset_right = 390.0
+offset_bottom = 337.0
+color = Color(1, 0, 0, 1)
+script = ExtResource("3_ljfvq")
+
+[node name="green" type="ColorRect" parent="red" unique_id=1343157057]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 38.0
+offset_right = 171.0
+offset_bottom = 171.0
+color = Color(0, 1, 0, 1)
+script = ExtResource("3_ljfvq")
+
+[node name="blue" type="ColorRect" parent="." unique_id=819563681]
+modulate = Color(1, 1, 1, 0.48200002)
+offset_left = 210.0
+offset_top = 284.0
+offset_right = 343.0
+offset_bottom = 417.0
+color = Color(0, 0, 1, 1)
+script = ExtResource("3_ljfvq")

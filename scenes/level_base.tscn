@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://it4atxxcnj05" path="res://scenes/animal.tscn" id="3_bkdr1"]
 [ext_resource type="PackedScene" uid="uid://d0ejfv5uysb0i" path="res://scenes/water.tscn" id="4_58o6h"]
 [ext_resource type="PackedScene" uid="uid://cg02prdrtmj8l" path="res://scenes/cup.tscn" id="6_krm4r"]
+[ext_resource type="PackedScene" uid="uid://balkj16fpe23n" path="res://scenes/game_ui.tscn" id="7_8n3nq"]
 
 [node name="LevelBase" type="Node" unique_id=780593683]
 script = ExtResource("1_58o6h")
@@ -39,3 +40,6 @@ position = Vector2(441, 324)
 
 [node name="Area2D2" parent="." unique_id=343778575 instance=ExtResource("6_krm4r")]
 position = Vector2(295, 457)
+
+[node name="GameUi" parent="." unique_id=1556068854 instance=ExtResource("7_8n3nq")]
+mouse_filter = 2
