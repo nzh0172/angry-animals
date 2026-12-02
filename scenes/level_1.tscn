@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://ceicr0ymdio17"]
+
+[ext_resource type="PackedScene" uid="uid://bcheljrheacnc" path="res://scenes/level_base.tscn" id="1_rus8k"]
+[ext_resource type="PackedScene" uid="uid://cg02prdrtmj8l" path="res://scenes/cup.tscn" id="2_5xbjy"]
+[ext_resource type="LabelSettings" uid="uid://dkysjdsm8qyqi" path="res://resources/label-gemunu-white-20.tres" id="3_4nkto"]
+
+[node name="Level1" unique_id=780593683 instance=ExtResource("1_rus8k")]
+
+[node name="cup" parent="." index="5" unique_id=343778575 instance=ExtResource("2_5xbjy")]
+position = Vector2(722, 345)
+scale = Vector2(1.1191406, 1.1191406)
+
+[node name="InheritedScene note" type="Label" parent="." index="6" unique_id=455604626]
+offset_left = 20.0
+offset_top = -313.0
+offset_right = 566.0
+offset_bottom = -45.0
+text = "Inherited scene from LevelBase
+- To make new levels, instead of duplicating LevelBase scene and make unique. create inherited scene instead (with cups at different positions)
+- Scene > New Inherited Scene > Select Base Scene -- then save the new inherited scene
+- Inherited scenes will have its scene tree's text colored yellow (only nodes from base scene will yellow)
+
+Why: changes to LevelBase automatically update ALL levels
+- Keep shared parts in LevelBase (UI, floor, animal spawn, etc.)"
+label_settings = ExtResource("3_4nkto")
+autowrap_mode = 2
+
+[node name="InheritedScene note2" type="Label" parent="." index="7" unique_id=451394132]
+offset_left = 577.0
+offset_top = -348.0
+offset_right = 1123.0
+offset_bottom = -45.0
+text = "
+In the inherited scene you CAN:
+- change settings of inherited nodes = override, only affects this level
+	- the revert arrow (↺) in the Inspector restores the base value
+	- an overridden property no longer follows changes from the base
+- add new nodes (only exist in this level)
+- attach a different script, or EXTEND the base script (keeps base code):
+	extends LevelBase
+
+In the inherited scene you CAN'T:
+- delete, rename or reparent nodes that came from the base
+"
+label_settings = ExtResource("3_4nkto")
+autowrap_mode = 2

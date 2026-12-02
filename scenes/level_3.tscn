@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cd4dgdrg0f16w"]
+
+[ext_resource type="PackedScene" uid="uid://bcheljrheacnc" path="res://scenes/level_base.tscn" id="1_uwxec"]
+[ext_resource type="LabelSettings" uid="uid://dkysjdsm8qyqi" path="res://resources/label-gemunu-white-20.tres" id="2_1pn4d"]
+[ext_resource type="PackedScene" uid="uid://cg02prdrtmj8l" path="res://scenes/cup.tscn" id="3_ah8om"]
+
+[node name="Level3" unique_id=780593683 instance=ExtResource("1_uwxec")]
+
+[node name="InheritedScene note" type="Label" parent="." index="5" unique_id=757168466]
+offset_left = 20.0
+offset_top = -314.83008
+offset_right = 566.0
+offset_bottom = -46.83008
+text = "Inherited scene from LevelBase
+- To make new levels, instead of duplicating LevelBase scene and make unique. create inherited scene instead (with cups at different positions)
+- Scene > New Inherited Scene > Select Base Scene -- then save the new inherited scene
+- Inherited scenes will have its scene tree's text colored yellow (only nodes from base scene will yellow)
+
+Why: changes to LevelBase automatically update ALL levels
+- Keep shared parts in LevelBase (UI, floor, animal spawn, etc.)"
+label_settings = ExtResource("2_1pn4d")
+autowrap_mode = 2
+
+[node name="InheritedScene note2" type="Label" parent="." index="6" unique_id=1111615286]
+offset_left = 643.3613
+offset_top = -354.0
+offset_right = 1189.3613
+offset_bottom = -51.0
+text = "
+In the inherited scene you CAN:
+- change settings of inherited nodes = override, only affects this level
+	- the revert arrow (↺) in the Inspector restores the base value
+	- an overridden property no longer follows changes from the base
+- add new nodes (only exist in this level)
+- attach a different script, or EXTEND the base script (keeps base code):
+	extends LevelBase
+
+In the inherited scene you CAN'T:
+- delete, rename or reparent nodes that came from the base
+"
+label_settings = ExtResource("2_1pn4d")
+autowrap_mode = 2
+
+[node name="cup" parent="." index="7" unique_id=343778575 instance=ExtResource("3_ah8om")]
+position = Vector2(530, 246)
+
+[node name="cup2" parent="." index="8" unique_id=661997911 instance=ExtResource("3_ah8om")]
+position = Vector2(677, 240)
+
+[node name="cup3" parent="." index="9" unique_id=1456357313 instance=ExtResource("3_ah8om")]
+position = Vector2(860, 158)

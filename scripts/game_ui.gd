@@ -15,11 +15,11 @@ func _ready() -> void:
 	_total_cups = get_tree().get_nodes_in_group(Cup.GROUP_NAME).size() # get total cups in level_base's scene tree by checking the node type "Cup"
 	update_attempt_count()
 
-func update_cup_count() -> void:
+func update_cup_count(_body: StaticBody2D) -> void:
 	_current_cups += 1
-	if _total_cups == _current_cups: 
+	if _total_cups == _current_cups:
 		VbComplete.show()
-		get_tree().paused = true
+		#get_tree().paused = true
 	print(_total_cups," ", _current_cups)
 	
 func update_attempt_count() -> void:

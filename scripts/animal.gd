@@ -158,7 +158,7 @@ func _on_sleeping_state_changed() -> void:
 		for body in get_colliding_bodies(): #Returns a list of the bodies colliding with this one. Requires contact_monitor to be set to true and max_contacts_reported to be set high enough to detect all the collisions.
 			if body is Cup: 
 				die()
-				SignalHub.emit_cup_died()
+				SignalHub.emit_cup_died(body)
 				print(body)
 
 # if body hit a static body, play sound
