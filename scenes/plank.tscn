@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://sq7t6gaaowjy"]
+
+[ext_resource type="Texture2D" uid="uid://twlh2dtxm8pf" path="res://assets/env/elementStone025.png" id="1_rnnkq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3owqy"]
+size = Vector2(71, 220)
+
+[node name="StaticBody2D" type="StaticBody2D" unique_id=547963829]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2097863562]
+texture = ExtResource("1_rnnkq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=423533731]
+position = Vector2(-0.5, 0)
+shape = SubResource("RectangleShape2D_3owqy")

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LevelScoreResource" format=3]
+
+[ext_resource type="Script" path="res://classes/level_score_resource.gd" id="1_xos7k"]
+
+[resource]
+script = ExtResource("1_xos7k")
+level_scores = Dictionary[int, int]({
+1: 10,
+2: 20,
+3: 2
+})
+metadata/_custom_type_script = "uid://ddmxfqrn23cmi"

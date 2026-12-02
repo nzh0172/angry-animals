@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://bcheljrheacnc" path="res://scenes/level_base.tscn" id="1_pbc48"]
 [ext_resource type="PackedScene" uid="uid://cg02prdrtmj8l" path="res://scenes/cup.tscn" id="2_eqxsl"]
 [ext_resource type="LabelSettings" uid="uid://dkysjdsm8qyqi" path="res://resources/label-gemunu-white-20.tres" id="3_b4j7a"]
+[ext_resource type="PackedScene" uid="uid://sq7t6gaaowjy" path="res://scenes/plank.tscn" id="4_eqxsl"]
 
 [node name="Level2" unique_id=780593683 instance=ExtResource("1_pbc48")]
 
@@ -48,3 +49,8 @@ In the inherited scene you CAN'T:
 "
 label_settings = ExtResource("3_b4j7a")
 autowrap_mode = 2
+
+[node name="plank" parent="." index="9" unique_id=547963829 instance=ExtResource("4_eqxsl")]
+position = Vector2(818, 106)
+rotation = -0.47472957
+scale = Vector2(0.555, 0.555)

@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://frswb4otljt7"]
+
+[ext_resource type="Texture2D" uid="uid://cc3xmiu4hhu8n" path="res://assets/ui/panel_beige.png" id="1_o8246"]
+[ext_resource type="Script" uid="uid://y86fsxm786bb" path="res://scripts/level_button.gd" id="2_6g3el"]
+[ext_resource type="FontFile" uid="uid://gh2t4rvun010" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="2_hrusj"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_6g3el"]
+font = ExtResource("2_hrusj")
+font_size = 49
+outline_size = 13
+outline_color = Color(0, 0, 0, 0.99607843)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ium1h"]
+font = ExtResource("2_hrusj")
+font_size = 17
+outline_size = 13
+outline_color = Color(0, 0, 0, 0.99607843)
+
+[node name="TextureButton" type="TextureButton" unique_id=1612060864]
+offset_right = 100.0
+offset_bottom = 100.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("1_o8246")
+script = ExtResource("2_6g3el")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1515650540]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -36.0
+offset_right = 14.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1049598746]
+layout_mode = 2
+
+[node name="Level" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1563226912]
+layout_mode = 2
+text = "1"
+label_settings = SubResource("LabelSettings_6g3el")
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="MarginContainer/VBoxContainer" unique_id=512506400]
+layout_mode = 2
+text = "001"
+label_settings = SubResource("LabelSettings_ium1h")
+horizontal_alignment = 1
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -20,11 +20,16 @@ func update_cup_count(_body: StaticBody2D) -> void:
 	if _total_cups == _current_cups:
 		VbComplete.show()
 		#get_tree().paused = true
+		ScoreManager.set_current_level_score(_attempts)
 	print(_total_cups," ", _current_cups)
 	
 func update_attempt_count() -> void:
 	_attempts += 1
 	AttemptLabel.text = "%03d" % _attempts
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("back_to_main"):
+		SceneManager.load_main_scene()
 	
 '''
 GROUPS
